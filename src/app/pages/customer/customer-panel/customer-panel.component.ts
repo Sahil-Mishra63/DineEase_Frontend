@@ -37,7 +37,7 @@ export class CustomerPanelComponent {
         // this.router.navigate(['/order-food']);
       },
       error: (err) => {
-        console.error('Error creating user:', err);
+        console.error('Error creating user:', err);  
         alert('Failed to save user');
       }
     });
