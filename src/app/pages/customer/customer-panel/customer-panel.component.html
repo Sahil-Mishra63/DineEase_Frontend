@@ -1,0 +1,34 @@
+
+
+<div class="container">
+    <video autoplay muted loop id="bgVideo">
+    <source src="videos/10.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+    </video>
+     <form class="form" (ngSubmit)="onSubmit()" #customerForm="ngForm">
+        <p class="title">DineEase </p>
+        <p class="message">Signup now and get full access to our app. </p>
+            <div class="flex">
+            <label>
+                <input class="input" type="text" placeholder="" required="" [(ngModel)]="user.firstName" name="firstName">
+                <span>Firstname</span>
+            </label>
+
+            <label>
+                <input class="input" type="text" placeholder="" required="" [(ngModel)]="user.lastName" name="lastName">
+                <span>Lastname</span>
+            </label>
+        </div>  
+            
+        <label>
+            <input class="input" type="text" placeholder="" required [(ngModel)]="user.phoneNumber" name="phone" maxlength="10">
+            <span>Phone no.</span>
+        </label>
+        <button class="submit" >Check Menu</button>
+    </form>
+
+    <!-- Sliding Popup -->
+  <div class="welcome-popup" *ngIf="showPopup">
+    Welcome {{ user.firstName }} 🎉
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="body">
+    <div class="container">
+        <div class="header">
+            <h1>Complete Your Order</h1>
+            <p>Choose your dining preference and payment method</p>
+        </div>
+
+        <!-- Order Type Section -->
+        <div class="section">
+            <h2 class="section-title">Order Type</h2>
+            <div class="order-type-buttons">
+                <div class="order-btn" data-type="dine-in" (click)="selectOrderType('Dine In')">
+                    <span class="order-btn-icon">🍽️</span>
+                    <span class="order-btn-text">Dine In</span>
+                </div>
+                <div class="order-btn" data-type="take-away" (click)="selectOrderType('Take Away')">
+                    <span class="order-btn-icon">🛍️</span>
+                    <span class="order-btn-text">Take Away</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Options Section -->
+        <div class="section">
+            <h2 class="section-title">Payment Method</h2>
+            <div class="payment-options">
+                <div class="payment-option" data-payment="upi" (click)="selectPaymentMethod('UPI')">
+                    <div class="payment-header">
+                        <span class="payment-icon">📱</span>
+                        <span class="payment-title">Online payment</span>
+                    </div>
+                    <div class="upi-details">
+                        <div class="upi-icons">
+                            <div class="upi-icon">GPay</div>
+                            <div class="upi-icon">PhonePe</div>
+                            <div class="upi-icon">Paytm</div>
+                            <div class="upi-icon">UPI</div>
+                        </div>
+                        <input type="text" class="upi-input" placeholder="Enter your UPI ID (e.g., yourname@paytm)">
+                        <div class="qr-code">
+                            <p style="color: #8b949e; margin-bottom: 0.5rem;">Or scan QR code</p>
+                            <div style="font-size: 3rem;">📱</div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="payment-option" data-payment="cash" (click)="selectPaymentMethod('Cash')">
+                    <div class="payment-header">
+                        <span class="payment-icon">💰</span>
+                        <span class="payment-title">Pay Cash at Counter</span>
+                    </div>
+                    <p style="color: #8b949e; margin-top: 0.5rem;">Complete your payment when you collect your order</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Place Order Section -->
+        <div class="section">
+            <button class="place-order-btn" id="placeOrderBtn" (click)="placeOrder()" disabled>
+                Place Order (₹{{ totalAmount }})
+            </button>
+        </div>
+    </div>
+
+    <div class="welcome-popup" *ngIf="showPopup">{{message}}</div>
+</div>

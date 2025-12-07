@@ -1,0 +1,182 @@
+
+<!-- <video autoplay muted loop id="bgVideo">
+  <source src="videos/15.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video> -->
+<div class="order-management-container">
+  <!-- Header -->
+   
+  <div class="header-section">
+    <h1 class="page-title">Order Management</h1>
+    <p class="page-subtitle">Manage and track all restaurant orders</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="card summary-card hover-effect">
+      <div class="card-content">
+        <div class="card-info">
+          <p class="card-label">Total Orders Today</p>
+          <p class="card-value">{{ summaryStats.totalOrders }}</p>
+        </div>
+        <div class="card-icon bg-blue">
+          <i class="icon-package"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card summary-card hover-effect">
+      <div class="card-content">
+        <div class="card-info">
+          <p class="card-label">Completed Orders</p>
+          <p class="card-value success-text">{{ summaryStats.completedOrders }}</p>
+        </div>
+        <div class="card-icon bg-success">
+          <i class="icon-check-circle"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card summary-card hover-effect">
+      <div class="card-content">
+        <div class="card-info">
+          <p class="card-label">Pending Orders</p>
+          <p class="card-value warning-text">{{ summaryStats.pendingOrders }}</p>
+        </div>
+        <div class="card-icon bg-warning">
+          <i class="icon-clock"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card summary-card hover-effect">
+      <div class="card-content">
+        <div class="card-info">
+          <p class="card-label">Total Revenue</p>
+          <p class="card-value info-text">₹{{ summaryStats.totalRevenue | number:'1.2-2' }}</p>
+        </div>
+        <div class="card-icon bg-info">
+          <i class="icon-dollar-sign"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="card filters-card">
+    <div class="filters-content">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <i class="icon-search search-icon"></i>
+          <input 
+            type="text" 
+            placeholder="Search by customer name or order ID..."
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()"
+            class="search-input"
+          />
+        </div>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-container">
+        <i class="icon-filter filter-icon"></i>
+        <select 
+          [(ngModel)]="statusFilter"
+          (change)="onStatusFilterChange()"
+          class="filter-select"
+        >
+          <option *ngFor="let status of statusOptions" [value]="status">
+            {{ status === 'All' ? 'All Status' : status }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="card table-card">
+    <div class="table-container">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Order Time</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of filteredOrders" class="table-row">
+            <td class="order-id">{{ order.id }}</td>
+            <td>
+              <div class="customer-info">
+                <div class="customer-avatar">
+                  <i class="icon-user"></i>
+                </div>
+                <span class="customer-name">{{ order.customerName }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="items-info">
+                <p class="items-text">{{ order.items.join(', ') }}</p>
+                <p class="items-count">{{ order.items.length }} item{{ order.items.length > 1 ? 's' : '' }}</p>
+              </div>
+            </td>
+            <td class="amount">₹{{ order.totalAmount | number:'1.2-2' }}</td>
+            <td class="order-time">{{ formatDate(order.orderTime) }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(order.status)">
+                {{ order.status }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(order.paymentStatus, 'payment')">
+                {{ order.paymentStatus }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button 
+                  *ngIf="canComplete(order)"
+                  (click)="markAsCompleted(order.id)"
+                  class="btn btn-success btn-sm"
+                >
+                  Complete
+                </button>
+                <button 
+                  *ngIf="canMarkPaid(order)"
+                  (click)="markAsPaid(order.id)"
+                  class="btn btn-info btn-sm"
+                >
+                  Mark Paid
+                </button>
+                <button 
+                  *ngIf="canCancel(order)"
+                  (click)="cancelOrder(order.id)"
+                  class="btn btn-danger btn-sm"
+                >
+                  Cancel
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredOrders.length === 0" class="card empty-state">
+    <div class="empty-state-content">
+      <i class="icon-package empty-icon"></i>
+      <h3 class="empty-title">No orders found</h3>
+      <p class="empty-subtitle">Try adjusting your search or filter criteria.</p>
+    </div>
+  </div>
+</div>

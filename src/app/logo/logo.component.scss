@@ -1,0 +1,24 @@
+.logo {
+  font-size:x-large;
+  font-weight: 700;
+  background: linear-gradient(45deg, #d6ded6, #a89999, #d5cece);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(243, 0, 231, 0.5);
+  position: relative;
+  z-index: 2;
+  animation: glow 3s ease-in-out infinite alternate;
+  font-family: 'Orbitron';
+  position:absolute;
+  // color: white;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 20px rgba(100, 255, 218, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 30px rgba(187, 134, 252, 0.8));
+  }
+}

@@ -1,0 +1,359 @@
+<div class="body">
+  <div class="admin-dashboard" [ngClass]="{ hidden: !isAdminView }">
+    <div class="container">
+      <div class="header">
+        <h1>🍽️ Menu Management Dashboard</h1>
+        <p>Manage your restaurant's menu items, pricing, and availability</p>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-number">{{ totalItems }}</div>
+          <div class="stat-label">Total Items</div>
+        </div>
+        <!-- <div class="stat-card">
+          <div class="stat-number">{{ availableItems }}</div>
+          <div class="stat-label">Available Items</div>
+        </div> -->
+        <div class="stat-card">
+          <div class="stat-number">{{ featuredItems }}</div>
+          <div class="stat-label">Featured Items</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-box"
+            placeholder="🔍 Search menu items..."
+            [(ngModel)]="searchTerm"
+            (input)="filterItems()"
+          />
+          <select
+            class="filter-select"
+            [(ngModel)]="categoryFilter"
+            (change)="filterItems()"
+          >
+            <option value="All">All Categories</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Salads">Salads</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Biriyani">Biriyani</option>
+            <option value="Starters">Starters</option>
+            <option value="Breads">Breads</option>
+          </select>
+          <select
+            class="filter-select"
+            [(ngModel)]="availabilityFilter"
+            (change)="filterItems()"
+          >
+            <option value="All">All Items</option>
+            <option value="Available">Available Only</option>
+            <option value="Unavailable">Unavailable Only</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" (click)="openAddModal()">
+          ➕ Add New Item
+        </button>
+      </div>
+
+      <div class="menu-grid" *ngIf="filteredItems.length > 0">
+        <div class="menu-card" *ngFor="let item of filteredItems">
+          <img
+            [src]="item.image"
+            [alt]="item.name"
+            class="card-image"
+            (error)="onImageError($event)"
+          />
+
+          <div class="card-content">
+            <div class="card-header">
+              <h3 class="card-title">{{ item.name }}</h3>
+              <div class="card-badges">
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'badge-available': item.availability,
+                    'badge-unavailable': !item.availability
+                  }"
+                >
+                  {{ item.availability ? "✅ Available" : "❌ Unavailable" }}
+                </span>
+                <span class="badge badge-featured" *ngIf="item.featured"
+                  >⭐ Featured</span
+                >
+              </div>
+            </div>
+
+            <p class="card-description">{{ item.description }}</p>
+
+            <div class="card-meta">
+              <span class="price">₹{{ item.price | number : "1.2-2" }}</span>
+              <div class="meta-info">
+                <div class="meta-item">
+                  <span>🏷️</span>
+                  <span>{{ item.category }}</span>
+                </div>
+                <div class="meta-item">
+                  <span>⏱️</span>
+                  <span>{{ item.prepTime }}min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button
+                class="btn btn-secondary btn-small"
+                (click)="toggleAvailability(item.id)"
+              >
+                {{ item.availability ? "👁️ Hide" : "👁️ Show" }}
+              </button>
+              <button
+                class="btn btn-secondary btn-small"
+                (click)="editItem(item.id)"
+              >
+                ✏️ Edit
+              </button>
+              <button
+                class="btn btn-danger btn-small"
+                (click)="deleteItem(item.id)"
+              >
+                🗑️ Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredItems.length === 0">
+        <div style="font-size: 4rem; margin-bottom: 20px">🍽️</div>
+        <h3>No menu items found</h3>
+        <p>Add your first menu item to get started!</p>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <div class="customer-menu" [ngClass]="{ hidden: isAdminView }">
+    <button class="btn btn-secondary back-btn" (click)="showAdminDashboard()">
+      ← Back to Admin Dashboard
+    </button>
+
+    <div class="menu-header">
+      <h1>Our Menu</h1>
+      <div class="category-filters">
+        <button
+          class="category-btn"
+          [ngClass]="{ active: customerSelectedCategory === 'All' }"
+          (click)="filterCustomerMenu('All')"
+        >
+          All
+        </button>
+        <button
+          *ngFor="let category of customerCategories"
+          class="category-btn"
+          [ngClass]="{ active: customerSelectedCategory === category }"
+          (click)="filterCustomerMenu(category)"
+        >
+          {{ category }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="customerFilteredItems.length > 0">
+      <div *ngFor="let category of customerDisplayedCategories">
+        <div class="menu-section">
+          <h2 class="section-title">{{ category }}</h2>
+          <div class="customer-items-grid">
+            <div
+              class="customer-menu-item"
+              *ngFor="let item of getItemsByCategory(category)"
+            >
+              <img
+                [src]="item.image || defaultImage"
+                [alt]="item.name"
+                class="card-image"
+                (error)="onImageError($event)"
+              />
+
+              <div class="card-content">
+                <div class="item-header">
+                  <h3 class="item-name">{{ item.name }}</h3>
+                  <span class="item-price"
+                    >₹{{ item.price | number : "1.2-2" }}</span
+                  >
+                </div>
+
+                <p class="item-description">{{ item.description }}</p>
+
+                <div class="item-meta">
+                  <div class="meta-item">
+                    <span>⏱️</span>
+                    <span>{{ item.prepTime }} min</span>
+                  </div>
+                  <span class="featured-label" *ngIf="item.featured"
+                    >⭐ Popular</span
+                  >
+                </div>
+
+                <button class="order-btn" (click)="addToCart(item.id)">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="customerFilteredItems.length === 0">
+      <div style="font-size: 4rem; margin-bottom: 20px">🍽️</div>
+      <h3>No items available</h3>
+      <p>Please check back later!</p>
+    </div>
+  </div>
+
+  <div class="modal" [class.active]="isModalOpen">
+    <div class="modal-content">
+      <h2 id="modalTitle">{{ modalTitle }}</h2>
+      <form (ngSubmit)="handleFormSubmit()" #itemForm="ngForm">
+        <div class="form-group">
+          <label for="itemName">Food Name *</label>
+          <input
+            type="text"
+            id="itemName"
+            name="itemName"
+            [(ngModel)]="currentItem.name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="itemDescription">Description *</label>
+          <textarea
+            id="itemDescription"
+            name="itemDescription"
+            [(ngModel)]="currentItem.description"
+            required
+            placeholder="Describe your delicious food item..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="itemPrice">Price (₹) *</label>
+          <input
+            type="number"
+            id="itemPrice"
+            name="itemPrice"
+            [(ngModel)]="currentItem.price"
+            step="0.01"
+            min="0"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="itemCategory">Category *</label>
+          <select
+            id="itemCategory"
+            name="itemCategory"
+            [(ngModel)]="currentItem.category"
+            required
+          >
+            <option value="">Select Category</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Salads">Salads</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Biriyani">Biriyani</option>
+            <option value="Starters">Starters</option>
+            <option value="Breads">Breads</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="itemPrepTime">Preparation Time (minutes) *</label>
+          <input
+            type="number"
+            id="itemPrepTime"
+            name="itemPrepTime"
+            [(ngModel)]="currentItem.prepTime"
+            min="1"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="itemImage">Upload Image</label>
+          <input
+            type="file"
+            id="itemImageUpload"
+            accept="image/*"
+            (change)="previewImage($event)"
+          />
+          <img
+            [src]="currentItem.image || defaultImage"
+            style="max-width: 100%; margin-top: 10px; border-radius: 10px"
+            [style.display]="currentItem.image ? 'block' : 'none'"
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input
+                type="checkbox"
+                id="itemAvailability"
+                name="itemAvailability"
+                [(ngModel)]="currentItem.availability"
+              />
+              <label for="itemAvailability">Available</label>
+            </div>
+            <div class="checkbox-item">
+              <input
+                type="checkbox"
+                id="itemFeatured"
+                name="itemFeatured"
+                [(ngModel)]="currentItem.featured"
+              />
+              <label for="itemFeatured">Featured Item</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="closeModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="itemForm.invalid || isLoading"
+          >
+            <span class="loading" *ngIf="isLoading"></span>
+            {{ isLoading ? "Saving..." : "Save Item" }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div
+    class="notification"
+    [class.show]="notification.show"
+    [ngClass]="notification.type"
+  >
+    {{ notification.message }}
+  </div>
+</div>

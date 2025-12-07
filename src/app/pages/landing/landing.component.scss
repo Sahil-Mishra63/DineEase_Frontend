@@ -1,0 +1,376 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+//   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+/* Header */
+header {
+  padding: 2rem 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(100, 255, 218, 0.1) 0%,
+    transparent 70%
+  );
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+}
+
+.logo {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #64ffda, #000000, #03dac6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(100, 255, 218, 0.5);
+  position: relative;
+  z-index: 2;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 20px rgba(100, 255, 218, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 30px rgba(187, 134, 252, 0.8));
+  }
+}
+
+#bgVideo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  background-size: cover;
+}
+
+/* Main Content */
+main {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.quote-section {
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.quote {
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1.4;
+  background: linear-gradient(45deg, #ffffff, #64ffda);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease-out;
+  font-weight: 900;
+  font-size: 6vh;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-author {
+  font-size: 1.1rem;
+  color: #bb86fc;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Options Section */
+.options-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+}
+
+.option-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.option-card:hover::before {
+  left: 100%;
+}
+
+.option-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(100, 255, 218, 0.5);
+  box-shadow: 0 20px 40px rgba(100, 255, 218, 0.2);
+}
+
+.customer-card {
+  background: linear-gradient(
+    135deg,
+    rgba(100, 255, 218, 0.1),
+    rgba(3, 218, 198, 0.05)
+  );
+}
+
+.customer-card:hover {
+  box-shadow: 0 20px 40px rgba(100, 255, 218, 0.3);
+}
+
+.admin-card {
+  background: linear-gradient(
+    135deg,
+    rgba(187, 134, 252, 0.1),
+    rgba(121, 85, 252, 0.05)
+  );
+}
+
+.admin-card:hover {
+  border-color: rgba(187, 134, 252, 0.5);
+  box-shadow: 0 20px 40px rgba(187, 134, 252, 0.3);
+}
+
+.option-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.customer-card .option-icon {
+  color: #64ffda;
+}
+
+.admin-card .option-icon {
+  color: #bb86fc;
+}
+
+.option-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.option-description {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.option-button {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(45deg, #64ffda, #03dac6);
+  color: #0f0f23;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-card .option-button {
+  background: linear-gradient(45deg, #bb86fc, #7955fc);
+}
+
+.option-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transition: all 0.4s ease;
+  transform: translate(-50%, -50%);
+}
+
+.option-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.option-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating particles */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(100, 255, 218, 0.6);
+  border-radius: 50%;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo {
+    font-size: 2.5rem;
+  }
+
+  .quote {
+    font-size: 1.6rem;
+    padding: 0 1rem;
+  }
+
+  .options-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .option-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .option-title {
+    font-size: 1.5rem;
+  }
+
+  .option-description {
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 2rem;
+  }
+
+  .quote {
+    font-size: 1.3rem;
+  }
+
+  .option-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .option-icon {
+    font-size: 3rem;
+  }
+
+  .option-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}
