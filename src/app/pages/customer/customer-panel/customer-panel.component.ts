@@ -33,7 +33,7 @@ export class CustomerPanelComponent {
           this.showPopup = false;  
           this.router.navigate(['/order-food']);
         }, 2000); // 2000 milliseconds = 2 seconds
-
+ 
         // this.router.navigate(['/order-food']);
       },
       error: (err) => { 
